@@ -1,0 +1,60 @@
+/* Root container */
+#root {
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 2rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+  font-family: "Inter", system-ui, Avenir, Helvetica, Arial, sans-serif;
+}
+
+/* Card wrapper */
+.card {
+  width: 100%;
+  max-width: 420px;
+  padding: 1.75rem;
+  border-radius: 12px;
+  background-color: #ffffff;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Subtle hover effect */
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+}
+
+/* Question title */
+.card-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  color: #212529;
+}
+
+/* Question text */
+.card-text {
+  font-size: 1rem;
+  margin-bottom: 1.25rem;
+  color: #090a0c;
+}
+
+/* Radio options spacing */
+.form-check {
+  text-align: left;
+  margin-bottom: 0.75rem;
+  /* color: #f8f6f6; */
+  background-color: white;
+}
+
+/* Submit button */
+button {
+  margin-top: 1rem;
+  width: 100%;
+  font-weight: 500;
+  color: white;
+  background-color: cadetblue;
+}
