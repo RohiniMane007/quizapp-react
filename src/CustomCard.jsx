@@ -1,10 +1,12 @@
-import { Card, Button, Form } from "react-bootstrap";
+import { Card, Button, Form, Container } from "react-bootstrap";
 import { useState } from "react";
 
 function CustomCard({ question, index, onSubmit }) {
   const [selectedOption, setSelectedOption] = useState("");
 
   return (
+    <Container className="d-flex justify-content-center mt-4">
+
     <Card className="shadow-sm mb-4" style={{ width: "22rem" }}>
       <Card.Body>
         <Card.Title className="mb-3">
@@ -40,6 +42,7 @@ function CustomCard({ question, index, onSubmit }) {
         </Button>
       </Card.Body>
     </Card>
+    </Container>
   );
 }
 

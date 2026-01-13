@@ -32,13 +32,13 @@ function App() {
   };
 
   return (
-    <div className="app-container border rounded p-4">
+    // <div className="border rounded p-4">
       <CustomCard
         index={currentQuestion}
         question={questions[currentQuestion]}
         onSubmit={handleSubmit}
       />
-    </div>
+    // </div>
   );
 }
 
