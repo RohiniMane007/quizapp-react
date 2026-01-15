@@ -1,48 +1,50 @@
-import { Card, Button, Form, Container } from "react-bootstrap";
+import { Card, Button, Form } from "react-bootstrap";
 import { useState } from "react";
 
 function CustomCard({ question, index, onSubmit }) {
   const [selectedOption, setSelectedOption] = useState("");
 
   return (
-    <Container className="d-flex justify-content-center mt-4">
+    <div className="screen-wrapper">
+      <Card className="quiz-card">
+        <Card.Body>
+          <div className="question-number">
+            Question {index + 1}
+          </div>
 
-    <Card className="shadow-sm mb-4" style={{ width: "22rem" }}>
-      <Card.Body>
-        <Card.Title className="mb-3">
-          Question {index + 1}
-        </Card.Title>
+          <div className="question-text">
+            {question.text}
+          </div>
 
-        <Card.Text className="fw-semibold">
-          {question.text}
-        </Card.Text>
+          <Form className="options-group">
+            {question.options.map((option, i) => (
+              <label
+                key={i}
+                className={`option ${
+                  selectedOption === option ? "active" : ""
+                }`}
+              >
+                <input
+                  type="radio"
+                  name={`question-${index}`}
+                  checked={selectedOption === option}
+                  onChange={() => setSelectedOption(option)}
+                />
+                <span>{option}</span>
+              </label>
+            ))}
+          </Form>
 
-        <Form>
-          {question.options.map((option, i) => (
-            <Form.Check
-              key={i}
-              type="radio"
-              name={`question-${index}`}
-              label={option}
-              value={option}
-              checked={selectedOption === option}
-              onChange={(e) => setSelectedOption(e.target.value)}
-              className="mb-2"
-            />
-          ))}
-        </Form>
-
-        <Button
-          variant="primary"
-          className="mt-3 w-100"
-          disabled={!selectedOption}
-          onClick={() => onSubmit(selectedOption)}
-        >
-          Submit Answer
-        </Button>
-      </Card.Body>
-    </Card>
-    </Container>
+          <Button
+            className="submit-btn"
+            disabled={!selectedOption}
+            onClick={() => onSubmit(selectedOption)}
+          >
+            Continue
+          </Button>
+        </Card.Body>
+      </Card>
+    </div>
   );
 }
 

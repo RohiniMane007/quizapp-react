@@ -1,60 +1,95 @@
-/* Root container */
+/* Full screen layout */
+html,
+body,
 #root {
+  height: 100%;
+  margin: 0;
+}
+
+.screen-wrapper {
   min-height: 100vh;
-  margin: 0 auto;
-  padding: 2rem;
+  width: 100vw;
   display: flex;
   justify-content: center;
   align-items: center;
-  background: linear-gradient(135deg, #f8f9fa, #e9ecef);
-  font-family: "Inter", system-ui, Avenir, Helvetica, Arial, sans-serif;
+  background-color: #f2f4f8;
+  padding: 1rem;
 }
 
-/* Card wrapper */
-.card {
+/* Center card */
+.quiz-card {
   width: 100%;
-  max-width: 420px;
-  padding: 1.75rem;
-  border-radius: 12px;
+  max-width: 480px;
+  border-radius: 16px;
+  border: none;
   background-color: #ffffff;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
 }
 
-/* Subtle hover effect */
-.card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+/* Question */
+.question-number {
+  font-size: 0.9rem;
+  color: #6c757d;
+  margin-bottom: 0.5rem;
 }
 
-/* Question title */
-.card-title {
-  font-size: 1.25rem;
-  font-weight: 600;
-  margin-bottom: 1rem;
-  color: #212529;
-}
-
-/* Question text */
-.card-text {
-  font-size: 1rem;
-  margin-bottom: 1.25rem;
-  color: #090a0c;
-}
-
-/* Radio options spacing */
-.form-check {
-  text-align: left;
-  margin-bottom: 0.75rem;
-  /* color: #f8f6f6; */
-  background-color: rgb(17, 17, 17);
-}
-
-/* Submit button */
-button {
-  margin-top: 1rem;
-  width: 100%;
+.question-text {
+  font-size: 1.2rem;
   font-weight: 500;
-  color: white;
-  background-color: cadetblue;
+  color: #212529;
+  margin-bottom: 1.75rem;
+}
+
+/* Options */
+.options-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem;
+  border-radius: 10px;
+  border: 2px solid #dee2e6;   /* 👈 visible border */
+  background-color: #f8f9fa;   /* 👈 NOT white */
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.option span {
+  color: #212529;
+  font-size: 1rem;
+}
+
+/* Selected option */
+.option.active {
+  border-color: #0d6efd;
+  background-color: #e7f1ff;
+}
+
+/* Hover */
+.option:hover {
+  border-color: #0d6efd;
+}
+
+/* Radio button color */
+.option input {
+  accent-color: #0d6efd;
+}
+
+/* Button */
+.submit-btn {
+  margin-top: 2rem;
+  width: 100%;
+  padding: 0.8rem;
+  font-size: 1rem;
+  border-radius: 10px;
+}
+
+.submit-btn:disabled {
+  background-color: #adb5bd;
+  border-color: #adb5bd;
 }
