@@ -1,5 +1,6 @@
 import { useState } from "react";
-import CustomCard from "./CustomCard.jsx";
+// import CustomCard from "./CustomCard.jsx";
+import CustomCard from "./Components/CustomCard";
 import "./App.css";
 
 function App() {

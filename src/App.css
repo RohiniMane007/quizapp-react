@@ -54,30 +54,31 @@ body,
   padding: 1rem;
   border-radius: 10px;
   border: 2px solid #dee2e6;   /* 👈 visible border */
-  background-color: #f8f9fa;   /* 👈 NOT white */
+  background-color: #0ea1ce;   /* 👈 NOT white */
   cursor: pointer;
   transition: all 0.15s ease;
 }
 
 .option span {
-  color: #212529;
+  color: #f4f8fc;
   font-size: 1rem;
 }
 
 /* Selected option */
 .option.active {
-  border-color: #0d6efd;
-  background-color: #e7f1ff;
+  border-color: #307a6a;
+  background-color: #289977;
 }
 
 /* Hover */
 .option:hover {
-  border-color: #0d6efd;
+  border-color: #137077;
 }
 
 /* Radio button color */
 .option input {
   accent-color: #0d6efd;
+  
 }
 
 /* Button */
